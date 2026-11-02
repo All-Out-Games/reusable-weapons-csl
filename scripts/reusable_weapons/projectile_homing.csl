@@ -21,7 +21,7 @@ Homing_Projectile :: class : Component {
 
         // Homing: lerp direction toward nearest target
         if homing_radius > 0 {
-            pos := entity.world_position;
+            pos := entity.world_position.xy;
             target, found := Scene.get_closest_component_in_range(pos, homing_radius, Weapon_Target);
             if found && target != null && target.owner_user_id != owner_user_id {
                 to_target := v2{target.entity.world_position.x - pos.x, target.entity.world_position.y - pos.y};
@@ -39,11 +39,11 @@ Homing_Projectile :: class : Component {
             }
         }
 
-        prev_pos := entity.world_position + v2{0, -0.5};
+        prev_pos := entity.world_position.xy + v2{0, -0.5};
         move := v2{direction.x * speed * dt, direction.y * speed * dt};
         entity.add_local_position(move);
 
-        pos := entity.world_position + v2{0, -0.5};
+        pos := entity.world_position.xy + v2{0, -0.5};
         hits: [..]Weapon_Target_Hit;
         weapon_find_segment_hits(prev_pos, pos, 0.8, owner_user_id, ref hits);
         if hits.count > 0 {

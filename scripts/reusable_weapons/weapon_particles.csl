@@ -503,7 +503,7 @@ weapon_spawn_geyser_particles :: proc(pos: v2) {
 
 weapon_spawn_melee_particles :: proc(player: Player) {
     dir := weapon_particle_direction(player.last_aim_direction);
-    pos := player.entity.world_position + dir * 0.8 + v2{0, 0.2};
+    pos := player.entity.world_position.xy + dir * 0.8 + v2{0, 0.2};
 
     slash := Particle_System_Desc.preset_sparks();
     slash.seed_salt = 7001;

@@ -20,7 +20,7 @@ Growing_Projectile :: class : Component {
             return;
         }
 
-        prev_pos := entity.world_position + v2{0, -0.5};
+        prev_pos := entity.world_position.xy + v2{0, -0.5};
         move := v2{direction.x * speed * dt, direction.y * speed * dt};
         entity.add_local_position(move);
 
@@ -31,7 +31,7 @@ Growing_Projectile :: class : Component {
             radius = 0.8;
         }
 
-        pos := entity.world_position + v2{0, -0.5};
+        pos := entity.world_position.xy + v2{0, -0.5};
         hits: [..]Weapon_Target_Hit;
         weapon_find_segment_hits(prev_pos, pos, radius, owner_user_id, ref hits);
 
@@ -60,7 +60,7 @@ Growing_Projectile :: class : Component {
             // Grow on hit
             hit_count += 1;
             damage = damage * 1.25;
-            cur_scale := entity.local_scale;
+            cur_scale := entity.local_scale.xy;
             entity.set_local_scale({cur_scale.x * 1.5, cur_scale.y * 1.5});
 
             sfx := get_asset(SFX_Asset, "reusable_weapons/sounds/reusable-weapons/plasma_burst_hit.wav");

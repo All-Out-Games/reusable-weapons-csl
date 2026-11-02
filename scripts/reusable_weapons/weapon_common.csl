@@ -146,7 +146,7 @@ weapon_equip :: proc(player: Player, wt: Weapon_Type) {
         cannon.owner_user_id = player.get_user_id();
         cannon.cannon_animator = spine;
         cannon.state_machine = sm;
-        cannon.last_pos = player.entity.world_position;
+        cannon.last_pos = player.entity.world_position.xy;
         cannon.initialized = true;
         player.boomwheel_cannon = cannon;
 
@@ -349,7 +349,7 @@ get_projectile_spawn_pos :: proc(player: Player, direction: v2, use_offhand: boo
     }
 
     if player.equipped_weapon_type == .BOOMWHEEL && #alive(player.boomwheel_cannon) {
-        cannon_pos := player.boomwheel_cannon.entity.world_position;
+        cannon_pos := player.boomwheel_cannon.entity.world_position.xy;
         return v2{cannon_pos.x + dir.x * 0.45, cannon_pos.y + dir.y * 0.45};
     }
 
@@ -363,7 +363,7 @@ get_projectile_spawn_pos :: proc(player: Player, direction: v2, use_offhand: boo
         }
     }
 
-    player_pos := player.animator.entity.world_position;
+    player_pos := player.animator.entity.world_position.xy;
     return v2{
         player_pos.x + hand_local.x + dir.x * barrel_dist,
         player_pos.y + hand_local.y + dir.y * barrel_dist,

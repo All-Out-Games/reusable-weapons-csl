@@ -9,7 +9,7 @@ beam_line_damage :: proc(player: Player, origin: v2, direction: v2, range: float
         if target.owner_user_id == player.get_user_id() continue;
         if target.health <= 0 continue;
 
-        target_pos := target.entity.world_position;
+        target_pos := target.entity.world_position.xy;
         to_target := v2{target_pos.x - origin.x, target_pos.y - origin.y};
 
         // Project onto beam direction
@@ -23,7 +23,7 @@ beam_line_damage :: proc(player: Player, origin: v2, direction: v2, range: float
 
         if perp_dist <= width {
             weapon_target_apply_damage(target, damage, player.get_user_id());
-            weapon_spawn_impact_particles(target.entity.world_position, wt, direction);
+            weapon_spawn_impact_particles(target.entity.world_position.xy, wt, direction);
         }
     }
 }
@@ -40,7 +40,7 @@ beam_cone_damage :: proc(player: Player, origin: v2, direction: v2, range: float
         if target.owner_user_id == player.get_user_id() continue;
         if target.health <= 0 continue;
 
-        target_pos := target.entity.world_position;
+        target_pos := target.entity.world_position.xy;
         to_target := v2{target_pos.x - origin.x, target_pos.y - origin.y};
         dist := length(to_target);
         if dist < 0.1 || dist > range continue;
@@ -55,7 +55,7 @@ beam_cone_damage :: proc(player: Player, origin: v2, direction: v2, range: float
 
         if dot >= cos_half {
             weapon_target_apply_damage(target, damage, player.get_user_id());
-            weapon_spawn_impact_particles(target.entity.world_position, wt, direction);
+            weapon_spawn_impact_particles(target.entity.world_position.xy, wt, direction);
         }
     }
 }
@@ -69,8 +69,8 @@ beam_radius_damage :: proc(player: Player, origin: v2, range: float, damage: flo
         if target.owner_user_id == player.get_user_id() continue;
         if target.health <= 0 continue;
         weapon_target_apply_damage(target, damage, player.get_user_id());
-        hit_direction := target.entity.world_position - origin;
-        weapon_spawn_impact_particles(target.entity.world_position, wt, hit_direction);
+        hit_direction := target.entity.world_position.xy - origin;
+        weapon_spawn_impact_particles(target.entity.world_position.xy, wt, hit_direction);
         hit_count += 1;
     }
     return hit_count;
@@ -117,7 +117,7 @@ Beam_Visual :: class : Component {
                 entity.destroy();
                 return;
             }
-            end_pos = target.entity.world_position;
+            end_pos = target.entity.world_position.xy;
         } else {
             // Directional beam follows the player's aim. Solar Siphoner uses
             // offset copies to show the edges of its damage cone.

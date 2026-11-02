@@ -16,7 +16,7 @@ Lobbed_Projectile :: class : Component {
     ao_update :: method(dt: float) {
         if !started {
             started = true;
-            start_pos = entity.world_position;
+            start_pos = entity.world_position.xy;
             if max_distance <= 0 {
                 max_distance = 8.0;
             }

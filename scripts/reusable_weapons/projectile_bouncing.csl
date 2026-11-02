@@ -23,11 +23,11 @@ Bouncing_Projectile :: class : Component {
             return;
         }
 
-        prev_pos := entity.world_position + v2{0, -0.5};
+        prev_pos := entity.world_position.xy + v2{0, -0.5};
         move := v2{direction.x * speed * dt, direction.y * speed * dt};
         entity.add_local_position(move);
 
-        pos := entity.world_position + v2{0, -0.5};
+        pos := entity.world_position.xy + v2{0, -0.5};
         hits: [..]Weapon_Target_Hit;
         weapon_find_segment_hits(prev_pos, pos, 0.8, owner_user_id, ref hits);
         for hit: hits {
@@ -53,7 +53,7 @@ Bouncing_Projectile :: class : Component {
 
             // Grow on bounce (MegaBlade)
             if grow_per_bounce {
-                scale := entity.local_scale;
+                scale := entity.local_scale.xy;
                 entity.set_local_scale({scale.x * 1.1, scale.y * 1.1});
             }
 

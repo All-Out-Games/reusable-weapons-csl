@@ -47,7 +47,7 @@ weapon_find_segment_hits :: proc(from: v2, to: v2, radius: float, owner_user_id:
         if target.owner_user_id == owner_user_id continue;
 
         // The closest point on the segment must be inside the hit radius.
-        to_target := target.entity.world_position - from;
+        to_target := target.entity.world_position.xy - from;
         along := dot(to_target, dir);
         if length_squared(to_target - dir * clamp(along, 0.0, travel)) > radius * radius continue;
 
