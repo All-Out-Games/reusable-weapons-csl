@@ -17,8 +17,14 @@ In your `main.csl`, add:
 import "reusable_weapons"
 ```
 
-### 3. Add these fields to your Player class integrated into your own systems as necessary 
+### 3. Register weapon items in `ao_before_scene_load` and add these fields to your Player class
+Register item definitions and fire sounds in `ao_before_scene_load` (not `Player.ao_start`) so persistent inventory restore and late-joining clients resolve all weapon definitions and fire sounds:
+
 ```csl
+ao_before_scene_load :: proc() {
+    init_weapon_items();
+}
+
 Player :: class : Player_Base {
     weapon_target: Weapon_Target;
     equipped_weapon_type: Weapon_Type;
@@ -39,7 +45,6 @@ Player :: class : Player_Base {
 
         last_selected_index = -1;
 
-        init_weapon_items();
         setup_reusable_weapons_player_state_machine(this);
     }
 

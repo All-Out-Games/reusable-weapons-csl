@@ -276,7 +276,7 @@ load_sound_range :: proc(wt: Weapon_Type, prefix: string, count: s64) {
     g_weapon_fire_sound_counts[idx] = count;
     i := 0;
     while i < count {
-        path := format_string("%0%.wav", {prefix, i + 1});
+        path := format_string("%%.wav", {prefix, i + 1});
         g_weapon_fire_sounds[idx][i] = get_asset(SFX_Asset, path);
         i += 1;
     }

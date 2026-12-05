@@ -41,7 +41,7 @@ Melee_Ability :: class : Ability_Base {
     on_update :: proc(ability: Ability_Base, params: ref Ability_Update_Params) {
         p := ability.player.(Player);
 
-        if params.pressed && params.can_use && ability.current_cooldown <= 0 {
+        if params.clicked && params.can_use {
             effect := new(Melee_Weapon_Effect);
             effect.set_duration(0.42);
             p.entity.set_active_effect(effect);

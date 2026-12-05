@@ -1,6 +1,10 @@
 import "core:ao"
 import "reusable_weapons"
 
+ao_before_scene_load :: proc() {
+    init_weapon_items();
+}
+
 Player :: class : Player_Base {
     // -- REUSABLE WEAPONS -- //
     weapon_target: Weapon_Target;
@@ -22,7 +26,6 @@ Player :: class : Player_Base {
 
         last_selected_index = -1;
 
-        init_weapon_items();
         // NOTE/TODO: this currently adds the additive layer which you may want to do in your own code, so in the future we'll try to make this not interfere with your own state machine setup.
         // For now you may just want to add inside here :monkaS
         setup_reusable_weapons_player_state_machine(this);
